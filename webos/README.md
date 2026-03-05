@@ -139,3 +139,26 @@ yarn build:webos
 while ! ares-install com.subsonic.player_1.0.0_all.ipk; do echo next try; done
 ares-inspect  --app com.subsonic.player --open
 ```
+
+## 🚀 Releasing
+
+Releases are automated via GitHub Actions. Pushing a version tag triggers a workflow that builds the IPK, generates the webosbrew manifest (with matching SHA256 hash), and creates a GitHub Release with both files attached.
+
+### Creating a Release
+
+1. Update the version in `webos/appinfo.json`
+2. Commit the change
+3. Tag and push:
+
+```bash
+git tag v1.0.2
+git push origin v1.0.2
+```
+
+The workflow (`.github/workflows/release.yml`) will:
+- Build the Nuxt app with `WEBOS_BUILD=true`
+- Package the webOS IPK
+- Generate the manifest with the correct IPK checksum
+- Create a GitHub Release with both artifacts
+
+The webosbrew Homebrew Channel uses `releases/latest/download/` URLs, so the latest release is automatically picked up.
